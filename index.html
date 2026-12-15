@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOTYVERSE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1120;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111c30;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #25344b;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #35e6a1;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: #c4ccda;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #35e6a1;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+}
+
+.welcome p {
+    color: #8c9bb0;
+    margin-top: 8px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.card {
+    background: #142137;
+    border: 1px solid #253650;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.match {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1c2c45;
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+}
+
+.score {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.live {
+    color: #ff5555;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #293951;
+    font-size: 13px;
+}
+
+th {
+    color: #35e6a1;
+}
+
+select, button {
+    padding: 12px;
+    border-radius: 7px;
+    border: none;
+    margin: 6px 3px;
+    font-size: 14px;
+}
+
+select {
+    background: #243650;
+    color: white;
+    min-width: 150px;
+}
+
+button {
+    background: #35e6a1;
+    color: #07150f;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #20c98a;
+}
+
+.result {
+    background: #1c2c45;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    display: none;
+}
+
+.event {
+    padding: 9px;
+    border-bottom: 1px solid #34445a;
+    font-size: 13px;
+}
+
+.stat {
+    color: #8c9bb0;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.player {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #1c2c45;
+    border-radius: 7px;
+    margin-bottom: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #738197;
+    font-size: 12px;
+    border-top: 1px solid #25344b;
+    margin-top: 40px;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 94%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚽ FOOTYVERSE</div>
+
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('leagues')">Leagues</a>
+        <a onclick="showSection('simulator')">Simulator</a>
+        <a onclick="showSection('players')">Players</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+    <h1>Welcome to FOOTYVERSE.</h1>
+    <p>Your football universe. All in one place.</p>
+</div>
+
+<!-- HOME -->
+
+<div id="home" class="section active">
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>⚡ Match Centre</h2>
+            <p class="stat">DEMO MATCH DATA</p>
+
+            <div class="match">
+                <span>Chelsea</span>
+                <span class="score">2 - 1</span>
+                <span>Arsenal</span>
+            </div>
+
+            <div class="match">
+                <span>Real Madrid</span>
+                <span class="score">3 - 0</span>
+                <span>Sevilla</span>
+            </div>
+
+            <div class="match">
+                <span>Man City</span>
+                <span class="score">1 - 1</span>
+                <span>Liverpool</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏆 Featured Leagues</h2>
+
+            <div class="player">
+                <span>Premier League</span>
+                <b>ENG</b>
+            </div>
+
+            <div class="player">
+                <span>La Liga</span>
+                <b>ESP</b>
+            </div>
+
+            <div class="player">
+                <span>Bundesliga</span>
+                <b>GER</b>
+            </div>
+
+            <div class="player">
+                <span>Serie A</span>
+                <b>ITA</b>
+            </div>
+
+            <div class="player">
+                <span>Champions League</span>
+                <b>UCL</b>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>🔥 Quick Match Simulator</h2>
+        <p class="stat">Choose two clubs and predict their match!</p>
+
+        <button onclick="showSection('simulator')">
+            OPEN SIMULATOR →
+        </button>
+    </div>
+
+</div>
+
+<!-- LEAGUES -->
+
+<div id="leagues" class="section">
+
+    <div class="card">
+        <h2>🏆 Premier League Table</h2>
+
+        <p class="stat">FOOTYVERSE DEMO TABLE</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Club</th>
+                    <th>P</th>
+                    <th>W</th>
+                    <th>D</th>
+                    <th>L</th>
+                    <th>Pts</th>
+                </tr>
+            </thead>
+
+            <tbody id="leagueTable"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- SIMULATOR -->
+
+<div id="simulator" class="section">
+
+    <div class="card">
+        <h2>🎮 Match Simulator</h2>
+
+        <p class="stat">
+            Select your teams. The stronger team has a better
+            chance of winning, but upsets can happen!
+        </p>
+
+        <br>
+
+        <label>HOME TEAM</label><br>
+        <select id="homeTeam"></select>
+
+        <br><br>
+
+        <label>AWAY TEAM</label><br>
+        <select id="awayTeam"></select>
+
+        <br><br>
+
+        <button onclick="simulateMatch()">
+            ⚽ SIMULATE MATCH
+        </button>
+
+        <div class="result" id="result">
+
+            <h2 id="scoreboard"></h2>
+            <p id="winner"></p>
+            <br>
+
+            <h3>📊 Match Statistics</h3>
+            <div id="statistics"></div>
+
+            <br>
+            <h3>⚡ Match Events</h3>
+            <div id="events"></div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- PLAYERS -->
+
+<div id="players" class="section">
+
+    <div class="card">
+        <h2>🌟 Player Database</h2>
+
+        <p class="stat">
+            Sample player statistics. More players can be added later.
+        </p>
+
+        <br>
+
+        <div id="playerList"></div>
+    </div>
+
+</div>
+
+</div>
+
+<footer>
+    FOOTYVERSE © 2026 | YOUR FOOTBALL UNIVERSE
+    <br><br>
+    Version 1.0 | Demo Edition
+</footer>
+
+<script>
+
+// TEAM DATABASE
+
+const teams = [
+    {name:"Manchester City",rating:90},
+    {name:"Arsenal",rating:89},
+    {name:"Liverpool",rating:89},
+    {name:"Chelsea",rating:86},
+    {name:"Manchester United",rating:84},
+    {name:"Tottenham",rating:84},
+    {name:"Newcastle United",rating:84},
+    {name:"Aston Villa",rating:85},
+    {name:"Brighton",rating:82},
+    {name:"West Ham",rating:81},
+    {name:"Real Madrid",rating:93},
+    {name:"Barcelona",rating:90},
+    {name:"Atletico Madrid",rating:87},
+    {name:"Bayern Munich",rating:91},
+    {name:"Borussia Dortmund",rating:85},
+    {name:"PSG",rating:89},
+    {name:"Inter Milan",rating:89},
+    {name:"AC Milan",rating:86},
+    {name:"Juventus",rating:86},
+    {name:"Napoli",rating:85}
+];
+
+// PLAYER DATABASE
+
+const players = [
+    {name:"Kylian Mbappe",club:"Real Madrid",goals:25,assists:8},
+    {name:"Erling Haaland",club:"Man City",goals:24,assists:5},
+    {name:"Cole Palmer",club:"Chelsea",goals:18,assists:12},
+    {name:"Mohamed Salah",club:"Liverpool",goals:20,assists:10},
+    {name:"Jude Bellingham",club:"Real Madrid",goals:14,assists:9},
+    {name:"Lamine Yamal",club:"Barcelona",goals:12,assists:15},
+    {name:"Vinicius Jr",club:"Real Madrid",goals:16,assists:10},
+    {name:"Bukayo Saka",club:"Arsenal",goals:15,assists:11}
+];
+
+// NAVIGATION
+
+function showSection(id) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+// LEAGUE TABLE
+
+const standings = [
+    ["Arsenal",38,27,6,5,87],
+    ["Man City",38,26,7,5,85],
+    ["Liverpool",38,24,10,4,82],
+    ["Chelsea",38,21,8,9,71],
+    ["Newcastle",38,20,6,12,66],
+    ["Aston Villa",38,19,7,12,64],
+    ["Tottenham",38,18,6,14,60],
+    ["Man United",38,17,6,15,57],
+    ["Brighton",38,15,10,13,55],
+    ["West Ham",38,14,10,14,52]
+];
+
+document.getElementById("leagueTable").innerHTML =
+standings.map((team,index) => `
+<tr>
+<td>${index+1}</td>
+<td>${team[0]}</td>
+<td>${team[1]}</td>
+<td>${team[2]}</td>
+<td>${team[3]}</td>
+<td>${team[4]}</td>
+<td><b>${team[5]}</b></td>
+</tr>
+`).join("");
+
+// TEAM SELECTORS
+
+teams.forEach(team => {
+    document.getElementById("homeTeam").add(
+        new Option(team.name,team.name)
+    );
+
+    document.getElementById("awayTeam").add(
+        new Option(team.name,team.name)
+    );
+});
+
+document.getElementById("homeTeam").value = "Chelsea";
+document.getElementById("awayTeam").value = "Real Madrid";
+
+// MATCH SIMULATOR
+
+function randomInt(min,max) {
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function simulateMatch() {
+
+    const homeName = document.getElementById("homeTeam").value;
+    const awayName = document.getElementById("awayTeam").value;
+
+    if(homeName === awayName) {
+        alert("Choose two different teams!");
+        return;
+    }
+
+    const home = teams.find(t=>t.name===homeName);
+    const away = teams.find(t=>t.name===awayName);
+
+    // Ratings influence expected goals
+
+    const homeAdvantage = 3;
+
+    const homeStrength = home.rating + homeAdvantage;
+    const awayStrength = away.rating;
+
+    let homeGoals = randomInt(0,3);
+    let awayGoals = randomInt(0,3);
+
+    const homeBonus = (homeStrength-awayStrength)/12;
+
+    if(Math.random() < Math.max(0.1,Math.min(0.85,0.5+homeBonus*0.12))) {
+        homeGoals++;
+    }
+
+    if(Math.random() < Math.max(0.1,Math.min(0.85,0.5-homeBonus*0.12))) {
+        awayGoals++;
+    }
+
+    homeGoals = Math.min(homeGoals,6);
+    awayGoals = Math.min(awayGoals,6);
+
+    let events = [];
+
+    let homeScorers = [];
+    let awayScorers = [];
+
+    for(let i=0;i<homeGoals;i++) {
+        let minute = randomInt(1,90);
+        homeScorers.push(minute);
+        events.push({
+            minute,
+            text:"⚽ GOAL! "+homeName
+        });
+    }
+
+    for(let i=0;i<awayGoals;i++) {
+        let minute = randomInt(1,90);
+        awayScorers.push(minute);
+        events.push({
+            minute,
+            text:"⚽ GOAL! "+awayName
+        });
+    }
+
+    for(let i=0;i<randomInt(1,4);i++) {
+        events.push({
+            minute:randomInt(1,90),
+            text:"🟨 Yellow card!"
+        });
+    }
+
+    if(Math.random()<0.15) {
+        events.push({
+            minute:randomInt(1,90),
+            text:"🟥 RED CARD!"
+        });
+    }
+
+    events.sort((a,b)=>a.minute-b.minute);
+
+    let winner = homeGoals>awayGoals ? homeName :
+                 awayGoals>homeGoals ? awayName :
+                 "IT'S A DRAW!";
+
+    document.getElementById("result").style.display="block";
+
+    document.getElementById("scoreboard").innerHTML =
+        homeName+" "+homeGoals+" - "+awayGoals+" "+awayName;
+
+    document.getElementById("winner").innerHTML =
+        "<b>RESULT: "+winner+"</b>";
+
+    let possession = randomInt(40,60);
+
+    document.getElementById("statistics").innerHTML = `
+        <div class="player">
+            <span>Possession</span>
+            <b>${possession}% - ${100-possession}%</b>
+        </div>
+        <div class="player">
+            <span>Shots</span>
+            <b>${randomInt(8,20)} - ${randomInt(5,18)}</b>
+        </div>
+        <div class="player">
+            <span>Shots on target</span>
+            <b>${randomInt(2,9)} - ${randomInt(1,8)}</b>
+        </div>
+        <div class="player">
+            <span>Corners</span>
+            <b>${randomInt(2,10)} - ${randomInt(2,9)}</b>
+        </div>
+        <div class="player">
+            <span>Fouls</span>
+            <b>${randomInt(5,16)} - ${randomInt(5,16)}</b>
+        </div>
+    `;
+
+    document.getElementById("events").innerHTML =
+        events.map(event=>`
+        <div class="event">
+            <b>${event.minute}'</b> ${event.text}
+        </div>
+        `).join("");
+}
+
+// PLAYER DATABASE DISPLAY
+
+document.getElementById("playerList").innerHTML =
+players.map(player=>`
+<div class="player">
+    <div>
+        <b>${player.name}</b>
+        <p class="stat">${player.club}</p>
+    </div>
+    <div>
+        ⚽ ${player.goals} &nbsp;
+        🎯 ${player.assists}
+    </div>
+</div>
+`).join("");
+
+</script>
+
+</body>
+</html>
